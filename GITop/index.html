@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métricas Web</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo"> <span>🟪</span> </div>
+            <nav class="sidebar-nav">
+                <a href="#main-header" class="active"><span>🏠</span></a>
+                <a href="#user-metrics-tab"><span>📊</span></a>
+                <a href="#creators-tab"><span>💼</span></a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <section id="creators-tab" class="tab-section" style="display:none;">
+                <div class="creators-card">
+                    <h2 class="creators-title">Creadores de la Página</h2>
+                    <div class="creators-list">
+                        <div class="creator-profile">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Brayan Cruz" class="creator-avatar" />
+                            <div class="creator-info">
+                                <span class="creator-name">Brayan Cruz</span>
+                                <span class="creator-role">Desarrollador</span>
+                            </div>
+                        </div>
+                        <div class="creator-profile">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Allison Navarro" class="creator-avatar" />
+                            <div class="creator-info">
+                                <span class="creator-name">Allison Navarro</span>
+                                <span class="creator-role">Diseño &amp; UX</span>
+                            </div>
+                        </div>
+                        <div class="creator-profile">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Carlos Barroso" class="creator-avatar" />
+                            <div class="creator-info">
+                                <span class="creator-name">Carlos Barroso</span>
+                                <span class="creator-role">Backend &amp; API</span>
+                            </div>
+                        </div>
+                        <div class="creator-profile">
+                            <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="Copilot" class="creator-avatar" />
+                            <div class="creator-info">
+                                <span class="creator-name">Copilot</span>
+                                <span class="creator-role">IA Asistente</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="creators-desc">¡Gracias por visitar nuestro proyecto!<br>Hecho con ❤️ y pasión por la tecnología.</div>
+                </div>
+            </section>
+            <section id="user-metrics-tab" class="tab-section" style="display:none;">
+                <div class="user-metrics-header">
+                    <h2>Métricas de Usuario GitHub</h2>
+                    <form id="user-search-form">
+                        <input type="text" id="user-search-input" placeholder="Usuario(s) de GitHub, separados por coma..." required />
+                        <button type="submit" class="widget-btn">Buscar</button>
+                        <button type="button" id="clear-users-btn" class="widget-btn" style="background:#e34b4b;margin-left:10px;">Limpiar</button>
+                    </form>
+                </div>
+                <div id="user-metrics-content">
+                    <p>Ingresa uno o más usuarios para ver sus métricas.</p>
+                </div>
+            </section>
+            <header class="main-header" id="main-header">
+                <h1>Home</h1>
+                <input type="search" placeholder="Search" class="search-bar" />
+                <div class="user-avatar"> <span>👤</span> </div>
+            </header>
+            <section class="banner-row">
+                <div class="banner-card">
+                    <div class="banner-content">
+                        <h2>GitHub Data Insights</h2>
+                        <p>Analiza y visualiza datos de GitHub<br><span class="banner-desc">Explora tendencias, usuarios y repositorios destacados.</span></p>
+                        <button class="banner-btn">Ver documentación API</button>
+                    </div>
+                    <div class="banner-graphic" style="background:url('https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png') no-repeat center/contain;"></div>
+                </div>
+            </section>
+            <section class="metrics-row">
+                <div class="metric-card github">
+                    <div class="metric-icon">🌐</div>
+                    <div class="metric-title">Repositorios Públicos</div>
+                    <div class="metric-value" id="gh-public-repos">...</div>
+                </div>
+                <div class="metric-card github">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-title">Usuarios Registrados</div>
+                    <div class="metric-value" id="gh-users">...</div>
+                </div>
+                <div class="metric-card github">
+                    <div class="metric-icon">⭐</div>
+                    <div class="metric-title">Repos más Populares</div>
+                    <div class="metric-value" id="gh-top-repo">...</div>
+                </div>
+            </section>
+            <section class="main-widgets-row" id="main-widgets-row">
+                <div class="chart-card large">
+                    <div class="chart-title">Repositorios más Populares <span class="chart-period">Top 5</span></div>
+                    <ul class="top-repos-list" id="top-repos-list">
+                        <li>Cargando...</li>
+                    </ul>
+                </div>
+                <div class="side-widgets">
+                    <div class="widget-card">
+                        <div class="widget-title">Lenguajes más usados</div>
+                        <ul class="top-langs-list" id="top-langs-list">
+                            <li>Cargando...</li>
+                        </ul>
+                            <canvas class="user-langs-chart" id="langs-chart-${user.login}" height="120" style="margin-top:10px;"></canvas>
+                    </div>
+                    <div class="widget-card">
+                        <div class="widget-title">Usuarios destacados</div>
+                        <ul class="top-users-list" id="top-users-list">
+                            <li>Cargando...</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="bottom-widgets-row" id="bottom-widgets-row">
+                <div class="widget-card profit-card">
+                    <div class="widget-title">Contribuciones recientes</div>
+                    <div class="widget-profit up animated-profit" id="gh-recent-commits">...</div>
+                    <button class="widget-btn details-btn" onclick="showPopup('commits')">Ver detalles</button>
+                </div>
+                <div class="widget-card assets-card">
+                    <div class="widget-title">Organizaciones activas</div>
+                    <ul class="widget-assets" id="gh-orgs-list">
+                        <li>Cargando...</li>
+                    </ul>
+                    <button class="widget-btn details-btn" onclick="showPopup('orgs')">Ver detalles</button>
+                </div>
+            </section>
+            <div id="popup-overlay" class="popup-overlay" style="display:none;">
+                <div class="popup-content">
+                    <span class="popup-close" onclick="closePopup()">&times;</span>
+                    <div id="popup-body"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
